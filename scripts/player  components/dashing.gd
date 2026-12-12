@@ -3,9 +3,12 @@ class_name Dashing
 
 @onready var player: Player = $".."
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	# Dash
-	if Input.is_action_just_pressed("dash") and player.stamina >= player.player_stats.DASH_STAMINA:
+	if (
+		Input.is_action_just_pressed("dash") 
+		and player.stamina >= player.player_stats.DASH_STAMINA
+	):
 		$"../dash".wait_time = player.player_stats.DASH_DURATION
 		$"../dash".start()
 		player.set_state(player.States.DASH)

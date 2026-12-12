@@ -9,8 +9,8 @@
 [ext_resource type="Script" uid="uid://bebop5qw5hqp0" path="res://scripts/player  components/dashing.gd" id="6_y4r1p"]
 [ext_resource type="Script" uid="uid://ptvhak0nr0ue" path="res://scripts/player  components/wallrun.gd" id="7_d2wvv"]
 [ext_resource type="Script" uid="uid://df2g4h32i2183" path="res://scripts/player  components/swinging.gd" id="8_3v2ag"]
-[ext_resource type="Script" uid="uid://b2rxmc0vb75k1" path="res://scripts/player  components/sprinting.gd" id="9_jej6c"]
 [ext_resource type="Script" uid="uid://bqm8v5broqsqr" path="res://scripts/player  components/jumping.gd" id="10_f1ej7"]
+[ext_resource type="Script" uid="uid://bsulo5e7xw0x6" path="res://scripts/player  components/sliding.gd" id="12_3v2ag"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h2i8x"]
 
@@ -40,6 +40,12 @@ shader_parameter/mask_edge = 0.195
 shader_parameter/animation_speed = 20.0
 shader_parameter/blur_strength = 0.01
 shader_parameter/effect_power = 1.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_d2wvv"]
+height = 0.816
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_3v2ag"]
+height = 0.816
 
 [node name="player" type="CharacterBody3D" unique_id=1723938687 node_paths=PackedStringArray("CAMERA_CONTROLLER")]
 collision_layer = 2
@@ -124,17 +130,18 @@ script = ExtResource("6_d2wvv")
 
 [node name="wallrun raycasts" type="Node3D" parent="." unique_id=1969943071]
 
-[node name="right" type="RayCast3D" parent="wallrun raycasts" unique_id=1869832720]
+[node name="right" type="ShapeCast3D" parent="wallrun raycasts" unique_id=585954068]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 0, 0)
+shape = SubResource("CylinderShape3D_d2wvv")
 exclude_parent = false
-target_position = Vector3(-2, 0, 0)
+target_position = Vector3(0, 0, 0)
 collide_with_areas = true
 
-[node name="left" type="RayCast3D" parent="wallrun raycasts" unique_id=634679462]
+[node name="left" type="ShapeCast3D" parent="wallrun raycasts" unique_id=1660043535]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52, 0, 0)
+shape = SubResource("CylinderShape3D_3v2ag")
 exclude_parent = false
-target_position = Vector3(2, 0, 0)
-collision_mask = 3
+target_position = Vector3(0, 0, 0)
 
 [node name="Dashing" type="Node" parent="." unique_id=231460219]
 script = ExtResource("6_y4r1p")
@@ -148,12 +155,12 @@ metadata/_custom_type_script = "uid://ptvhak0nr0ue"
 script = ExtResource("8_3v2ag")
 metadata/_custom_type_script = "uid://df2g4h32i2183"
 
-[node name="Sprinting" type="Node" parent="." unique_id=99811940]
-script = ExtResource("9_jej6c")
-metadata/_custom_type_script = "uid://b2rxmc0vb75k1"
-
 [node name="Jumping" type="Node" parent="." unique_id=1214511260]
 script = ExtResource("10_f1ej7")
 metadata/_custom_type_script = "uid://bqm8v5broqsqr"
+
+[node name="Sliding" type="Node" parent="." unique_id=84322909]
+script = ExtResource("12_3v2ag")
+metadata/_custom_type_script = "uid://bsulo5e7xw0x6"
 
 [connection signal="timeout" from="dash" to="." method="_on_dash_timeout"]

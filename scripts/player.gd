@@ -2,7 +2,7 @@ extends CharacterBody3D
 
 class_name Player
 
-enum States {IDLE, SPRINTING, WALKING, JUMPING, FALLING, SWINGING, SLIDE, DASH, WALLJUMPING, WALLRUNNING}
+enum States {IDLE, WALKING, JUMPING, FALLING, SWINGING, SLIDE, DASH, WALLJUMPING, WALLRUNNING}
 
 @export var player_stats: PlayerStats
 @export var CAMERA_CONTROLLER: Camera3D
@@ -27,7 +27,7 @@ var wall_jump_lock_timer := 0.0
 var last_tend_direction: String = "normal"
 var gravity
 var current_velocity: float
-var stamina:float
+var stamina: float
 var current_stamina_recovery: float = 0.0
 
 # Get the gravity from the project settings to be synced with RigidBody nodes.
@@ -39,21 +39,12 @@ func set_state(new_state: States):
 		return
 
 	state = new_state
-
-	# sprint
-	if previous_state == States.SPRINTING:
-		speed = player_stats.SPEED
-		jump = player_stats.JUMP_VELOCITY
-		
-		
-	if state == States.SPRINTING:
-		speed = player_stats.SPRINT_SPEED
 		
 	# wallrun
 	if previous_state == States.WALLRUNNING:
 		gravity = normal_gravity
 		if not last_tend_direction == "normal":
-			_tend_camera("normal")
+			tend_camera("normal")
 			last_tend_direction = "normal"
 		
 	if state == States.WALLRUNNING:
@@ -66,8 +57,19 @@ func set_state(new_state: States):
 			direction = "left"
 			
 		if not direction == last_tend_direction:
-			_tend_camera(direction)
+			tend_camera(direction)
 			last_tend_direction = direction
+
+	# slide 
+	if previous_state == States.SLIDE:
+		$CollisionShape3D.shape.height = player_stats.STAND_HEIGHT
+		$hitbox/CollisionShape3D.shape.height = player_stats.STAND_HEIGHT
+		move_camera_vertical(player_stats.CAMERA_STAND_HEIGHT, player_stats.CAMERA_MOVE_TIME)
+	
+	if state == States.SLIDE:
+		$CollisionShape3D.shape.height = player_stats.CROUCH_HEIGHT
+		$hitbox/CollisionShape3D.shape.height = player_stats.CROUCH_HEIGHT
+		move_camera_vertical(player_stats.CAMERA_CROUCH_HEIGHT, player_stats.CAMERA_MOVE_TIME)
 
 
 func attack() -> void:
@@ -104,13 +106,26 @@ func draw_rope(start: Vector3, end: Vector3):
 	rope.look_at(swing_point)
 	rope.scale = Vector3(1, 1, -dist)
 
-func _tend_camera(direction: String):
+func tend_camera(direction: String):
 	var tween = create_tween()
 	tween.set_ease(Tween.EASE_IN_OUT)
+
 	if direction == "right":
-		tween.tween_property(CAMERA_CONTROLLER, "rotation:z", deg_to_rad(player_stats.TEND_VALUE), player_stats.TEND_SPEED)
+		tween.tween_property(
+			CAMERA_CONTROLLER,
+			"rotation:z", 
+			deg_to_rad(player_stats.TEND_VALUE),
+			player_stats.TEND_SPEED
+		)
+
 	elif direction == "left":
-		tween.tween_property(CAMERA_CONTROLLER, "rotation:z", deg_to_rad(-player_stats.TEND_VALUE), player_stats.TEND_SPEED)
+		tween.tween_property(
+			CAMERA_CONTROLLER,
+			"rotation:z",
+			deg_to_rad(-player_stats.TEND_VALUE),
+			player_stats.TEND_SPEED
+			)
+
 	elif direction == "normal":
 		tween.tween_property(CAMERA_CONTROLLER, "rotation:z", 0, player_stats.TEND_SPEED)
 
@@ -132,7 +147,9 @@ func stop_slide():
 	velocity = move_dir * player_stats.SLIDE_SPEED
 
 func _unhandled_input(event: InputEvent) -> void:
-	_mouse_input = event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED
+	_mouse_input = (
+		event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED
+	)
 	if _mouse_input:
 		_rotation_input = - event.relative.x * player_stats.MOUSE_SENSITIVITY
 		_tilt_input = - event.relative.y * player_stats.MOUSE_SENSITIVITY
@@ -145,7 +162,11 @@ func _input(event):
 func update_camera(delta):
 	# Rotates camera using euler rotation
 	_mouse_rotation.x += _tilt_input * delta
-	_mouse_rotation.x = clamp(_mouse_rotation.x, player_stats.TILT_LOWER_LIMIT, player_stats.TILT_UPPER_LIMIT)
+	_mouse_rotation.x = (
+		clamp(_mouse_rotation.x,
+		player_stats.TILT_LOWER_LIMIT,
+		player_stats.TILT_UPPER_LIMIT)
+	)
 	_mouse_rotation.y += _rotation_input * delta
 	
 	_player_rotation = Vector3(0.0, _mouse_rotation.y, 0.0)
@@ -169,7 +190,6 @@ func _ready() -> void:
 	
 
 func _physics_process(delta):
-
 	# stamina timer
 	if current_stamina_recovery + 1 <= player_stats.STAMINA_RECOVERY_SPEED:
 		current_stamina_recovery += 1
@@ -203,21 +223,32 @@ func _physics_process(delta):
 	if not state in [States.DASH, States.SLIDE, States.WALLJUMPING]:
 	# movement
 		if is_on_floor():
-			if Input.is_action_pressed("keep-momentum"): 
+			# ice movement type shit
+			if Input.is_action_pressed("keep-momentum"):
 				var input_dir = Input.get_vector("left", "right", "forward", "backward")
-				var direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+				var direction = (
+					(transform.basis * Vector3(input_dir.x,
+					0, input_dir.y)).normalized()
+				)
 				
 				if direction:
 					var horizontal_velocity = Vector2(velocity.x, velocity.z)
 					var target_velocity = Vector2(direction.x, direction.z) * speed
 
-					horizontal_velocity = horizontal_velocity.move_toward(target_velocity, player_stats.ACCELERATION * speed)
+					horizontal_velocity = (
+						horizontal_velocity.move_toward(target_velocity,
+					 player_stats.ACCELERATION * speed)
+					)
 
 					velocity.x = horizontal_velocity.x
 					velocity.z = horizontal_velocity.y
 			else:
 				var input_dir = Input.get_vector("left", "right", "forward", "backward")
-				var direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+				var direction = (
+					(transform.basis *
+					Vector3(input_dir.x, 0, input_dir.y))
+					.normalized()
+				)
 
 				if input_dir:
 					velocity.x = direction.x * speed / 2
@@ -226,18 +257,25 @@ func _physics_process(delta):
 					velocity.x = move_toward(velocity.x, 0.0, 1)
 					velocity.z = move_toward(velocity.z, 0.0, 1)
 
+		# normal walking
 		else:
 			var input_dir = Input.get_vector("left", "right", "forward", "backward")
 			var direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 
 			if direction:
 				var horizontal_velocity = Vector2(velocity.x, velocity.z)
-				var target_velocity = Vector2(direction.x, direction.z) * speed
+				var target_velocity = Vector2(direction.x, direction.z) * speed / 2
 
 				if state == States.SWINGING:
-					horizontal_velocity = horizontal_velocity.move_toward(target_velocity, player_stats.ACCELERATION * speed / 2.5)
+					horizontal_velocity = (
+						horizontal_velocity.move_toward(target_velocity,
+						player_stats.ACCELERATION * speed / 1.5)
+					)
 				else:
-					horizontal_velocity = horizontal_velocity.move_toward(target_velocity, player_stats.ACCELERATION * speed / 3)
+					horizontal_velocity = (
+						horizontal_velocity.move_toward(target_velocity,
+						player_stats.ACCELERATION * speed / 2)
+					)
 
 				velocity.x = horizontal_velocity.x
 				velocity.z = horizontal_velocity.y

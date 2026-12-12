@@ -9,7 +9,6 @@ class_name PlayerStats
 
 @export_category("walk")
 @export var SPEED = 100.0
-@export var SPRINT_SPEED = 120.0
 @export var FRICTION = 0.6
 @export var AIR_SPEED_FACTOR = 0.1
 @export var ACCELERATION = 0.01
