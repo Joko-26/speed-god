@@ -4,6 +4,7 @@ extends Node3D
 
 @onready var camera_controller: Node3D = $"../.."
 @onready var player: Player = $"../../.."
+@onready var node_3d: Node3D = $"../Node3D"
 
 var loaded_bullet
 
@@ -21,17 +22,6 @@ func _process(delta: float) -> void:
 
 		new_bullet.global_position = self.global_position
 
-		var rot = new_bullet.transform.basis.get_euler()
-
-		var rot_cam = camera_controller.transform.basis.get_euler()
-		var rot_player = player.transform.basis.get_euler()
-
-		rot.x = rot_cam.x
-		rot.y = rot_player.y
-		rot.z = rot_player.z
-
-		new_bullet.transform.basis = Basis.from_euler(rot)
-
-		print(global_transform.basis)
-
 		player.get_parent().add_child(new_bullet)
+		
+		new_bullet.look_at(node_3d.global_position)
