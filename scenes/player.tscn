@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://df2g4h32i2183" path="res://scripts/player  components/swinging.gd" id="8_3v2ag"]
 [ext_resource type="Script" uid="uid://bqm8v5broqsqr" path="res://scripts/player  components/jumping.gd" id="10_f1ej7"]
 [ext_resource type="Script" uid="uid://bsulo5e7xw0x6" path="res://scripts/player  components/sliding.gd" id="12_3v2ag"]
+[ext_resource type="Script" uid="uid://bxhjf3comcsf7" path="res://scripts/player  components/shooting.gd" id="12_jej6c"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h2i8x"]
 
@@ -64,6 +65,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_sey2w")
 
 [node name="hitbox" type="Area3D" parent="." unique_id=1563450340]
 collision_layer = 2
+collision_mask = 9
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="hitbox" unique_id=1845693873]
 shape = SubResource("CylinderShape3D_wvkpk")
@@ -72,6 +74,11 @@ shape = SubResource("CylinderShape3D_wvkpk")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="Camera3D" type="Camera3D" parent="cameraController" unique_id=181951184]
+
+[node name="shooting" type="Node3D" parent="cameraController/Camera3D" unique_id=1043813851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.017282307, -0.6892126)
+script = ExtResource("12_jej6c")
+bullet = "res://scenes/bullets/basic_bullet.tscn"
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1042559381]
 
