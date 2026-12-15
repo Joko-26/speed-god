@@ -29,4 +29,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if moving:
-		position += transform.basis * Vector3(0, 0, -speed) * delta
+		var direction = (transform.basis * Vector3(0, 0, -1)).normalized()
+		velocity += direction * speed
+
+	move_and_slide()

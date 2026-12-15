@@ -20,8 +20,13 @@ func _process(delta: float) -> void:
 	):
 		var new_bullet = loaded_bullet.instantiate()
 
-		new_bullet.global_position = self.global_position
-
 		player.get_parent().add_child(new_bullet)
+
+		new_bullet.global_rotation = Vector3(
+			camera_controller.global_rotation.y,
+			player.global_rotation.x,
+			
+			0.0
+		)
 		
-		new_bullet.look_at(node_3d.global_position)
+		new_bullet.global_position = self.global_position
