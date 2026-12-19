@@ -27,9 +27,12 @@ func _ready() -> void:
 	hitbox.area_entered.connect(hit_area)
 	hitbox.body_entered.connect(hit_body)
 
-func _physics_process(delta: float) -> void:
+
+func _physics_process(_delta: float) -> void:
 	if moving:
 		var direction = (transform.basis * Vector3(0, 0, -1)).normalized()
 		velocity += direction * speed
+	else:
+		velocity = Vector3(0, 0, 0)
 
 	move_and_slide()

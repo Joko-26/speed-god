@@ -2,7 +2,7 @@ extends Node3D
 
 @export var bullet: String
 
-@onready var camera_controller: Node3D = $"../.."
+@onready var camera_controller: Node3D = $".."
 @onready var player: Player = $"../../.."
 @onready var node_3d: Node3D = $"../Node3D"
 
@@ -23,10 +23,16 @@ func _process(delta: float) -> void:
 		player.get_parent().add_child(new_bullet)
 
 		new_bullet.global_rotation = Vector3(
-			camera_controller.global_rotation.y,
-			player.global_rotation.x,
-			
+			camera_controller.global_rotation.x,
+			player.global_rotation.y,
 			0.0
 		)
+
+		print("cam glob")
+		print(camera_controller.global_rotation)
+		print("cam loc")
+		print(camera_controller.rotation)
+		print("pla glob")
+		print(camera_controller.global_rotation)
 		
 		new_bullet.global_position = self.global_position

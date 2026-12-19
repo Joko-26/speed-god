@@ -80,9 +80,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.017282307, -0.6892126)
 script = ExtResource("12_jej6c")
 bullet = "res://scenes/bullets/basic_bullet.tscn"
 
-[node name="Node3D" type="Node3D" parent="cameraController/Camera3D" unique_id=330035460]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.017282307, -1.107451)
-
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1042559381]
 
 [node name="reticle" type="CenterContainer" parent="HUD" unique_id=1570489741]
