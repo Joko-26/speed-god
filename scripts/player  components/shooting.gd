@@ -1,38 +1,27 @@
-extends Node3D
+extends Node
+class_name Shooting
 
-@export var bullet: String
+@export var gun_cords: Vector3
 
-@onready var camera_controller: Node3D = $".."
-@onready var player: Player = $"../../.."
-@onready var node_3d: Node3D = $"../Node3D"
+@onready var camera: Camera3D = $"../cameraController/Camera3D"
+@onready var margin_container: MarginContainer = $"../HUD/MarginContainer"
+@onready var player: Player = $".."
 
-var loaded_bullet
+var gun: GunRes
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	loaded_bullet = load(bullet)
+var curr_shooter: Node3D
 
+func change_gun(to: GunRes):
+    self.gun = to
+    
+    var new_shooter = load(gun.gun_scene)
+    new_shooter.instantiate()
+    new_shooter.position = gun_cords
+    camera.add_child(new_shooter)
+    curr_shooter = new_shooter
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if (
-		Input.is_action_just_pressed("shoot")
-	):
-		var new_bullet = loaded_bullet.instantiate()
-
-		player.get_parent().add_child(new_bullet)
-
-		new_bullet.global_rotation = Vector3(
-			camera_controller.global_rotation.x,
-			player.global_rotation.y,
-			0.0
-		)
-
-		print("cam glob")
-		print(camera_controller.global_rotation)
-		print("cam loc")
-		print(camera_controller.rotation)
-		print("pla glob")
-		print(camera_controller.global_rotation)
-		
-		new_bullet.global_position = self.global_position
+    if (
+        Input.is_action_pressed("shoot")
+    ):
+        curr_shooter.shoot()

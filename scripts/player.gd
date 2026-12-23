@@ -225,6 +225,9 @@ func _physics_process(delta):
 		if is_on_floor():
 			# ice movement type shit
 			if Input.is_action_pressed("keep-momentum"):
+				
+				floor_constant_speed = false
+
 				var input_dir = Input.get_vector("left", "right", "forward", "backward")
 				var direction = (
 					(transform.basis * Vector3(input_dir.x,
@@ -243,6 +246,8 @@ func _physics_process(delta):
 					velocity.x = horizontal_velocity.x
 					velocity.z = horizontal_velocity.y
 			else:
+				floor_constant_speed = true
+
 				var input_dir = Input.get_vector("left", "right", "forward", "backward")
 				var direction = (
 					(transform.basis *

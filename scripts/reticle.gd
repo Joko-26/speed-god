@@ -52,4 +52,4 @@ func _draw() -> void:
 	draw_line(Vector2(-LINE_START, 0), Vector2(-LINE_START - LINE_LENGHT, 0), DOT_COLOR, LINE_THICKNESS)
 	draw_line(Vector2(LINE_START, 0), Vector2(LINE_START + LINE_LENGHT, 0), DOT_COLOR, LINE_THICKNESS)
 	
-	draw_arc(Vector2(0, 0), (LINE_LENGHT + LINE_START * 2 + CIRCLE_THICKNESS), 0.0, 360.0, 500, circle_color, CIRCLE_THICKNESS)
+	# draw_arc(Vector2(0, 0), (LINE_LENGHT + LINE_START * 2 + CIRCLE_THICKNESS), 0.0, 360.0, 500, circle_color, CIRCLE_THICKNESS)

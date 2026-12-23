@@ -29,7 +29,6 @@ sky = SubResource("Sky_vswgr")
 ambient_light_source = 3
 ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_sky_contribution = 0.17
-ambient_light_energy = 1.11
 ssr_enabled = true
 ssr_fade_out = 3.605
 ssr_depth_tolerance = 26.71

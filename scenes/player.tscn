@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://df2g4h32i2183" path="res://scripts/player  components/swinging.gd" id="8_3v2ag"]
 [ext_resource type="Script" uid="uid://bqm8v5broqsqr" path="res://scripts/player  components/jumping.gd" id="10_f1ej7"]
 [ext_resource type="Script" uid="uid://bsulo5e7xw0x6" path="res://scripts/player  components/sliding.gd" id="12_3v2ag"]
-[ext_resource type="Script" uid="uid://bxhjf3comcsf7" path="res://scripts/player  components/shooting.gd" id="12_jej6c"]
+[ext_resource type="Script" uid="uid://bxhjf3comcsf7" path="res://scripts/player  components/shooting.gd" id="13_jej6c"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h2i8x"]
 
@@ -51,6 +51,7 @@ height = 0.816
 [node name="player" type="CharacterBody3D" unique_id=1723938687 node_paths=PackedStringArray("CAMERA_CONTROLLER")]
 collision_layer = 2
 floor_stop_on_slope = false
+floor_max_angle = 0.34906584
 script = ExtResource("1_bexej")
 CAMERA_CONTROLLER = NodePath("cameraController/Camera3D")
 
@@ -74,11 +75,6 @@ shape = SubResource("CylinderShape3D_wvkpk")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="Camera3D" type="Camera3D" parent="cameraController" unique_id=181951184]
-
-[node name="shooting" type="Node3D" parent="cameraController/Camera3D" unique_id=1043813851]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.017282307, -0.6892126)
-script = ExtResource("12_jej6c")
-bullet = "res://scenes/bullets/basic_bullet.tscn"
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1042559381]
 
@@ -169,5 +165,10 @@ metadata/_custom_type_script = "uid://bqm8v5broqsqr"
 [node name="Sliding" type="Node" parent="." unique_id=84322909]
 script = ExtResource("12_3v2ag")
 metadata/_custom_type_script = "uid://bsulo5e7xw0x6"
+
+[node name="Shooting" type="Node" parent="." unique_id=2072545303]
+script = ExtResource("13_jej6c")
+gun_cords = Vector3(0, 0, -0.5)
+metadata/_custom_type_script = "uid://bxhjf3comcsf7"
 
 [connection signal="timeout" from="dash" to="." method="_on_dash_timeout"]
