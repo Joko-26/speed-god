@@ -45,9 +45,7 @@ func _ready() -> void:
 	downtimer.autostart = false
 	downtimer.one_shot = true
 	
-
-func shoot():
-	if gun_state == GunStates.IDLE and bullets_left >= 1:
+func _shoot_bullet():
 		var new_bullet = loaded_bullet.instantiate()
 
 		player.get_parent().add_child(new_bullet)
@@ -70,7 +68,19 @@ func shoot():
 		bullets_left -= 1
 		downtimer.start()
 		gun_state = GunStates.DOWN
-		
-	elif bullets_left == 0:
-		reload_timer.start()
-		gun_state = GunStates.RELOADING
+
+func _process(_delta: float):
+	if gun_stats.automatic and Input.is_action_pressed("shoot"):
+		if gun_state == GunStates.IDLE and bullets_left >= 1:
+			_shoot_bullet()
+
+		elif bullets_left == 0:
+			reload_timer.start()
+			gun_state = GunStates.RELOADING
+	if gun_stats.manual and Input.is_action_just_pressed("shoot"):
+		if gun_state == GunStates.IDLE and bullets_left >= 1:
+			_shoot_bullet()
+
+		elif bullets_left == 0:
+			reload_timer.start()
+			gun_state = GunStates.RELOADING
