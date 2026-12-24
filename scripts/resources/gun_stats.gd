@@ -1,6 +1,7 @@
 extends Resource
 class_name GunStats
 
+@export var name: String
 @export var bullet_speed: float
 @export var dmg: float
 @export var live_time: float
@@ -17,3 +18,8 @@ class_name GunStats
 @export_group("manual")
 @export_custom(PROPERTY_HINT_GROUP_ENABLE, "") var manual = false
 @export var downtime: float
+
+@export_subgroup("burst")
+@export_custom(PROPERTY_HINT_GROUP_ENABLE, "") var burst = false
+@export var amount: int
+@export var delay: float

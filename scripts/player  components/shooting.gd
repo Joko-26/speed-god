@@ -9,19 +9,19 @@ class_name Shooting
 
 var gun: GunRes
 
-var curr_shooter: Node3D
+var curr_gun: Node3D
 
 func change_gun(to: GunRes):
     self.gun = to
     
-    var new_shooter = load(gun.gun_scene)
-    new_shooter.instantiate()
-    new_shooter.position = gun_cords
-    camera.add_child(new_shooter)
-    curr_shooter = new_shooter
+    var new_gun = load(gun.gun_scene)
+    new_gun.instantiate()
 
-func _process(delta: float) -> void:
-    if (
-        Input.is_action_pressed("shoot")
-    ):
-        curr_shooter.shoot()
+    # set guns runtime vars
+    new_gun.camera_controller = camera
+    new_gun.player = player
+    new_gun.position = gun_cords
+    new_gun.gun_stats = gun.gun_stats
+
+    camera.add_child(new_gun)
+    curr_gun = new_gun
