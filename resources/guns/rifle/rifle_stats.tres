@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="GunStats" format=3 uid="uid://lfbwdf502y8k"]
+
+[ext_resource type="Script" uid="uid://dojv847romwy0" path="res://scripts/resources/gun_stats.gd" id="1_enk40"]
+
+[resource]
+script = ExtResource("1_enk40")
+name = "Rifle"
+bullet_speed = 200.0
+dmg = 50.0
+live_time = 200.0
+mag_size = 26
+bullet_tscn = "res://scenes/bullets/basic_bullet.tscn"
+reload_time = 1.0
+automatic = true
+bullets_per_min = 585.0
+metadata/_custom_type_script = "uid://dojv847romwy0"

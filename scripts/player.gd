@@ -256,13 +256,12 @@ func _physics_process(delta):
 				)
 
 				if input_dir:
-					velocity.x = direction.x * speed / 2
-					velocity.z = direction.z * speed / 2
+					velocity.x = direction.x * (speed / 2)
+					velocity.z = direction.z * (speed / 2)
 				else:
-					velocity.x = move_toward(velocity.x, 0.0, 1)
-					velocity.z = move_toward(velocity.z, 0.0, 1)
+					velocity.x = move_toward(velocity.x, 0.0, 10)
+					velocity.z = move_toward(velocity.z, 0.0, 10)
 
-		# normal walking
 		else:
 			var input_dir = Input.get_vector("left", "right", "forward", "backward")
 			var direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()

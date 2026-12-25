@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="GunStats" format=3 uid="uid://blkv14k058m3j"]
+
+[ext_resource type="Script" uid="uid://dojv847romwy0" path="res://scripts/resources/gun_stats.gd" id="1_cq2do"]
+
+[resource]
+script = ExtResource("1_cq2do")
+name = "Pistol"
+bullet_speed = 150.0
+dmg = 20.0
+live_time = 100.0
+mag_size = 6
+bullet_tscn = "res://scenes/bullets/basic_bullet.tscn"
+reload_time = 0.6
+manual = true
+downtime = 0.5
+amount = 4
+delay = 0.2
+metadata/_custom_type_script = "uid://dojv847romwy0"

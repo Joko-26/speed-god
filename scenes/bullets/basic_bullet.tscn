@@ -19,6 +19,7 @@ material = SubResource("StandardMaterial3D_8cxew")
 
 [node name="BasicBullet" type="CharacterBody3D" unique_id=2122407665 node_paths=PackedStringArray("timer", "hitbox")]
 collision_layer = 8
+collision_mask = 17
 script = ExtResource("1_hik7s")
 timer = NodePath("Timer")
 hitbox = NodePath("Area3D")

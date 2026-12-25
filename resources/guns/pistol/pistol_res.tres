@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="GunRes" format=3 uid="uid://4hmbq1p5g507"]
+
+[ext_resource type="Script" uid="uid://ddqanu82qqegb" path="res://scripts/resources/gun_res.gd" id="1_gk40n"]
+[ext_resource type="Resource" uid="uid://blkv14k058m3j" path="res://resources/guns/pistol/pistol_stats.tres" id="1_tvciw"]
+
+[resource]
+script = ExtResource("1_gk40n")
+gun_stats = ExtResource("1_tvciw")
+gun_scene = "res://scripts/components/guns/gun.gd"
+gun_model = "res://scenes/guns/pistol.tscn"
+model_cords = Vector3(-0.256, -0.123, -0.418)
+metadata/_custom_type_script = "uid://ddqanu82qqegb"

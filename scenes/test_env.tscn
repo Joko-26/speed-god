@@ -7,6 +7,7 @@
 [ext_resource type="Material" uid="uid://dwy3lj5w2smtt" path="res://shader/cel/shader_mat.tres" id="4_wpndf"]
 [ext_resource type="Shader" uid="uid://crphfc7woalmi" path="res://shader/cel/outline.gdshader" id="6_yltuv"]
 [ext_resource type="Shader" uid="uid://dlt0dbfmm5bby" path="res://shader/cel/cel-shader-base.gdshader" id="7_50qfi"]
+[ext_resource type="PackedScene" uid="uid://cc4kiogd1nc2y" path="res://scenes/targets/simple target.tscn" id="8_50qfi"]
 
 [sub_resource type="Gradient" id="Gradient_po6i2"]
 offsets = PackedFloat32Array(0, 0.483051, 1)
@@ -319,3 +320,8 @@ skeleton = NodePath("../../StaticBody3D7")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="map/StaticBody3D9" unique_id=1039524123]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.97928, 11.7895, 4.30408)
 shape = SubResource("BoxShape3D_vswgr")
+
+[node name="targets" type="Node3D" parent="." unique_id=1826579732]
+
+[node name="SimpleTarget" parent="targets" unique_id=389286179 instance=ExtResource("8_50qfi")]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 71.96603, 5.53543, 0)

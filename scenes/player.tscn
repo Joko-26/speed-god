@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bcq6eqp7i8b5e" path="res://scripts/player.gd" id="1_bexej"]
 [ext_resource type="PackedScene" uid="uid://b8ophetwei2tr" path="res://scenes/rope.tscn" id="2_qhqgy"]
+[ext_resource type="Script" uid="uid://cskog17pmu4nr" path="res://scripts/hud.gd" id="3_jej6c"]
 [ext_resource type="Shader" uid="uid://c2sjjh8pq3srd" path="res://shader/speed/speed.gdshader" id="4_dqkch"]
 [ext_resource type="Script" uid="uid://6uxemtc2qan1" path="res://scripts/reticle.gd" id="4_hcdxn"]
 [ext_resource type="Script" uid="uid://bv0g0ydvl3rxq" path="res://scripts/speed_shader.gd" id="5_qlg0r"]
@@ -77,6 +78,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 [node name="Camera3D" type="Camera3D" parent="cameraController" unique_id=181951184]
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1042559381]
+script = ExtResource("3_jej6c")
 
 [node name="reticle" type="CenterContainer" parent="HUD" unique_id=1570489741]
 anchors_preset = 8
@@ -106,6 +108,20 @@ offset_top = 30.0
 offset_right = 65.0
 offset_bottom = 53.0
 text = "normal"
+
+[node name="mag size" type="Label" parent="HUD" unique_id=852222847]
+offset_left = 1070.0
+offset_top = 598.0
+offset_right = 1126.0
+offset_bottom = 621.0
+text = "adfsdf"
+
+[node name="gun state" type="Label" parent="HUD" unique_id=643808218]
+offset_left = 1070.0
+offset_top = 574.0
+offset_right = 1126.0
+offset_bottom = 597.0
+text = "adsfasdf"
 
 [node name="MarginContainer" type="MarginContainer" parent="HUD" unique_id=152725280]
 anchors_preset = 15

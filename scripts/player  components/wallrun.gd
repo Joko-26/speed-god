@@ -50,11 +50,8 @@ func _physics_process(_delta: float) -> void:
 
 		# wall run
 	if (player.l_ray.is_colliding() or player.r_ray.is_colliding()) and !player.is_on_floor():
-		print("hey")
 		if player.state != player.States.WALLRUNNING:
 			player.set_state(player.States.WALLRUNNING)
-			print("hey2")
 	else:
 		if player.state == player.States.WALLRUNNING:
 			player.set_state(player.States.IDLE)
-			print("hey3")
