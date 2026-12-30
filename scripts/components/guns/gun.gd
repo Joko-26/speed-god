@@ -12,9 +12,10 @@ var reload_timer: Timer
 var bullets_left: int
 var downtimer: Timer
 var downtime : float
+var pullout_timer: Timer
 
 enum GunStates {SHOOTING, RELOADING, IDLE, DOWN}
-var gun_state: GunStates = GunStates.IDLE
+var gun_state: GunStates = GunStates.DOWN
 
 var loaded_bullet
 
@@ -39,7 +40,6 @@ func _reset_gun():
 	change_gun_state(GunStates.IDLE)
 
 func _ready():
-	print("yay i spawned")
 	print(gun_stats)
 	loaded_bullet = load(gun_stats.bullet_tscn)
 	bullets_left = gun_stats.mag_size
@@ -67,6 +67,18 @@ func _ready():
 	downtimer.timeout.connect(_reset_gun)
 	downtimer.autostart = false
 	downtimer.one_shot = true
+
+
+	pullout_timer = Timer.new()
+	add_child(pullout_timer)
+
+	pullout_timer.wait_time = gun_stats.pullout_time
+	pullout_timer.timeout.connect(_reset_gun)
+	pullout_timer.autostart = false
+	pullout_timer.one_shot = true
+
+	pullout_timer.start()
+	# gun_model.animator.play("pulling-out")
 
 func _reload():
 	if (

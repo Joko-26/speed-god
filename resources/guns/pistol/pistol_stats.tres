@@ -10,6 +10,7 @@ bullet_speed = 150.0
 dmg = 20.0
 live_time = 100.0
 mag_size = 6
+pullout_time = 2.0
 bullet_tscn = "res://scenes/bullets/basic_bullet.tscn"
 reload_time = 0.6
 manual = true

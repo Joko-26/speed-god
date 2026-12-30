@@ -7,6 +7,7 @@ class_name GunStats
 @export var dmg: float
 @export var live_time: float
 @export var mag_size: int
+@export var pullout_time: float
 
 @export_file_path("*bullet.tscn") var bullet_tscn
 
