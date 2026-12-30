@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://7xgjub71lfi8"]
+
+[ext_resource type="PackedScene" uid="uid://b5k8rs7o2nvbk" path="res://assets/models/target/target.gltf" id="1_mjj1j"]
+
+[node name="target" unique_id=1955507885 instance=ExtResource("1_mjj1j")]

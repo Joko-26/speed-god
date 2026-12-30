@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_cq2do")
 name = "Pistol"
+gun_type = 1
 bullet_speed = 150.0
 dmg = 20.0
 live_time = 100.0

@@ -1,69 +1,136 @@
-[gd_scene format=3 uid="uid://cc4kiogd1nc2y"]
+[gd_scene format=4 uid="uid://cc4kiogd1nc2y"]
 
 [ext_resource type="Script" uid="uid://bha7qb5ywfbjo" path="res://scripts/targets/simple_target.gd" id="1_0frae"]
-[ext_resource type="ArrayMesh" uid="uid://8v1jb28wvr2c" path="res://obj/blaster/target-large.obj" id="1_6su4w"]
-[ext_resource type="ArrayMesh" uid="uid://lpn26yrkk86q" path="res://obj/blaster/target-fragment-small.obj" id="2_0frae"]
+[ext_resource type="Texture2D" uid="uid://dw13pf6pmehl3" path="res://assets/models/target/target_0.png" id="2_fc8yj"]
 
-[sub_resource type="Curve" id="Curve_fc8yj"]
-_limits = [-360.0, 360.0, 0.0, 1.0]
-_data = [Vector2(0, 118.89038), 0.0, 0.0, 0, 0, Vector2(0.6830065, -245.86526), 0.0, 0.0, 0, 0, Vector2(1, -128.40158), 0.0, 0.0, 0, 0]
-point_count = 3
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vwvp2"]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("2_fc8yj")
+texture_filter = 0
+texture_repeat = false
 
-[sub_resource type="Curve" id="Curve_kdtir"]
-_limits = [-200.0, 200.0, 0.0, 1.0]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1e-05, -200), 0.0, 0.0, 0, 0, Vector2(0.99999, 200), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 4
+[sub_resource type="ArrayMesh" id="ArrayMesh_iquwp"]
+_surfaces = [{
+"aabb": AABB(-0.5, 0, -0.5, 1, 0.1875, 1),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIAAwAAAAIAAAAEAAEAAQAFAAMABAAFAAEAAwAGAAAABgAEAAAABQAGAAMABgAHAAQABAAHAAUABQAHAAYA"),
+"name": "material_0",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("/////wAAAAD//wAA//8AAP///////wAAAAD/////AAD//wAAAAAAAAAAAAD//wAAAAD//wAAAAAAAAAAAAAAAA==")
+}]
+blend_shape_mode = 0
 
-[sub_resource type="Curve" id="Curve_7x46k"]
-_limits = [-360.0, 360.0, 0.0, 1.0]
-_data = [Vector2(0, -360), 0.0, 0.0, 0, 0, Vector2(0.3137255, 242.53635), 0.0, 0.0, 0, 0, Vector2(0.54575163, -165.49533), 0.0, 0.0, 0, 0, Vector2(0.98692805, 360), 0.0, 0.0, 0, 0]
-point_count = 4
+[sub_resource type="ArrayMesh" id="ArrayMesh_q52yv"]
+resource_name = "blockbench_export_mesh"
+_surfaces = [{
+"aabb": AABB(-0.5, 0, -0.5, 1, 0.1875, 1),
+"attribute_data": PackedByteArray("/4MAAP9D/wv/QwAA/4P/C/+D/xv/Q/8P/4P/D/9D/xsAAP8//z8AAP8//z8AAAAA/z//gwAA/0P/P/9DAAD/g/+D/yv/Q/8f/4P/H/9D/yv/g/8v/0P/O/9D/y//g/87"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_vwvp2"),
+"name": "material_0",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("/////wAA/7///wAA////v/////////+///8AAAAA/78AAAAA////vwAA//8AAP+/AAD//////78AAAAAAAD/vwAA//////+//////wAA/7//////////vwAA//8AAP+///8AAAAA/78AAAAA////v///AAD///+/AAAAAAAA/7///wAA//8AgAAA/////wCA////////AIAAAAAA//8AgAAA//8AAP////8AAAAA////////AAD//wAAAAAAAP///38AAP9/AAD/fwAA/38AAP9/////f////3////9///////9/////f////3////9/AAD/fwAA/38AAP9/AAD/f/9/////f////3////9/////f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_iquwp")
 
-[sub_resource type="Curve" id="Curve_1pprb"]
-_limits = [0.0, 8.0, 0.0, 1.0]
-_data = [Vector2(0, 8), 0.0, 0.0, 0, 0, Vector2(1e-05, 5.733157), 0.0, 0.0, 0, 0, Vector2(0.4084967, 2.9009247), 0.0, 0.0, 0, 0, Vector2(0.83660126, 1.1241744), 0.0, 0.0, 0, 0]
-point_count = 4
+[sub_resource type="Animation" id="Animation_im4bv"]
+resource_name = "hit"
+length = 0.33333
+tracks/0/type = "rotation_3d"
+tracks/0/imported = true
+tracks/0/enabled = true
+tracks/0/path = NodePath("target-group")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.06666667, 1, 0, 0.9510604, 0, 0.30900496, 0.13333334, 1, 0, 0.5877648, 0, -0.80903184, 0.16666667, 1, 0, -3.1471252e-05, 0, -1, 0.23333333, 1, 0, -0.9510702, 0, -0.3089752, 0.3, 1, 0, -0.5877393, 0, 0.8090504, 0.33333, 1, 0, -2.4492937e-16, 0, 1)
+tracks/1/type = "scale_3d"
+tracks/1/imported = true
+tracks/1/enabled = true
+tracks/1/path = NodePath("target-group")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.33333, 1, 0, 0, 0)
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_6su4w"]
-height = 0.09817505
-radius = 0.16503906
+[sub_resource type="Animation" id="Animation_x1240"]
+resource_name = "respawn"
+length = 0.5
+tracks/0/type = "rotation_3d"
+tracks/0/imported = true
+tracks/0/enabled = true
+tracks/0/path = NodePath("target-group")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/1/type = "scale_3d"
+tracks/1/imported = true
+tracks/1/enabled = true
+tracks/1/path = NodePath("target-group")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 0.5, 1, 1, 1, 1)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qh7x2"]
+_data = {
+&"hit": SubResource("Animation_im4bv"),
+&"respawn": SubResource("Animation_x1240")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kdtir"]
+size = Vector3(1, 0.18788719, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6su4w"]
+size = Vector3(1, 0.17079735, 1)
 
 [node name="SimpleTarget" type="Node3D" unique_id=389286179]
 transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0)
 script = ExtResource("1_0frae")
 
-[node name="TargetLarge" type="MeshInstance3D" parent="." unique_id=180882080]
-mesh = ExtResource("1_6su4w")
+[node name="target" type="Node3D" parent="." unique_id=1955507885]
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 0, 0, 0)
 
-[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=826984342]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.055137604, 0.033237368, 0)
-emitting = false
-amount = 5
-lifetime = 0.3
-one_shot = true
-explosiveness = 1.0
-lifetime_randomness = 0.26
-mesh = ExtResource("2_0frae")
-emission_shape = 1
-emission_sphere_radius = 0.15
-particle_flag_rotate_y = true
-spread = 82.13
-initial_velocity_min = 0.5
-initial_velocity_max = 2.0
-angular_velocity_min = -20.0
-angular_velocity_max = 20.0
-angular_velocity_curve = SubResource("Curve_fc8yj")
-tangential_accel_curve = SubResource("Curve_kdtir")
-angle_curve = SubResource("Curve_7x46k")
-scale_amount_curve = SubResource("Curve_1pprb")
+[node name="target-group" type="Node3D" parent="target" unique_id=1194508516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
-[node name="StaticBody3D" type="Area3D" parent="." unique_id=1433148272]
+[node name="target" type="MeshInstance3D" parent="target/target-group" unique_id=1155204502]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -0.125)
+mesh = SubResource("ArrayMesh_q52yv")
+skeleton = NodePath("")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="target" unique_id=181777423]
+libraries/ = SubResource("AnimationLibrary_qh7x2")
+
+[node name="StaticBody3D" type="Area3D" parent="." unique_id=298909580]
 collision_layer = 16
 collision_mask = 8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1107033655]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.0006866455, -3.001349e-11, 0)
-shape = SubResource("CylinderShape3D_6su4w")
-debug_color = Color(1, 0, 0, 0.41960785)
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.030444145, 0.49774075, 0)
+shape = SubResource("BoxShape3D_kdtir")
+debug_color = Color(0.9622423, 0, 0.5029105, 0.41960785)
 
-[connection signal="body_entered" from="StaticBody3D" to="." method="_on_static_body_3d_body_entered"]
+[node name="Timer" type="Timer" parent="." unique_id=68881129]
+one_shot = true
+
+[node name="AnimatableBody3D" type="AnimatableBody3D" parent="." unique_id=340206910]
+collision_layer = 16
+collision_mask = 8
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="AnimatableBody3D" unique_id=1370236407]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.04190159, 0.49774075, 0)
+shape = SubResource("BoxShape3D_6su4w")
+debug_color = Color(0, 0.59932274, 0.6980979, 0.41960785)
+
+[connection signal="area_entered" from="StaticBody3D" to="." method="_on_static_body_3d_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

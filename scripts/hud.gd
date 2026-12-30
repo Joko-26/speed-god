@@ -15,5 +15,6 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	gun = shooting.curr_gun
-	mag_size.text = str(gun.bullets_left) + "/" + str(gun.gun_stats.mag_size)
-	gun_state.text = str(gun.GunStates.find_key(gun.gun_state))
+	if (gun):
+		mag_size.text = str(gun.bullets_left) + "/" + str(gun.gun_stats.mag_size)
+		gun_state.text = str(gun.GunStates.find_key(gun.gun_state))

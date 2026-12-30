@@ -20,6 +20,8 @@ material = SubResource("StandardMaterial3D_8cxew")
 [node name="BasicBullet" type="CharacterBody3D" unique_id=2122407665 node_paths=PackedStringArray("timer", "hitbox")]
 collision_layer = 8
 collision_mask = 17
+motion_mode = 1
+slide_on_ceiling = false
 script = ExtResource("1_hik7s")
 timer = NodePath("Timer")
 hitbox = NodePath("Area3D")
@@ -34,6 +36,7 @@ shape = SubResource("CapsuleShape3D_6kqhm")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=2054885077]
 collision_layer = 8
+collision_mask = 17
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=553222848]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -2.5589213e-09, -0.058541298)

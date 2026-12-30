@@ -2,6 +2,7 @@ extends Resource
 class_name GunStats
 
 @export var name: String
+@export_enum("primary", "secondary") var gun_type: int
 @export var bullet_speed: float
 @export var dmg: float
 @export var live_time: float
